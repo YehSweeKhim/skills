@@ -4,23 +4,28 @@
 
 ### Recreate any TikTok style with your own photos and words.
 
-Reference post + your photos or clips → a finished carousel or video in that style, in your words.<br>It makes and edits both **photo carousels** and **videos**.
+Reference post + your photos or clips → a finished **photo carousel** or **video** in that style,<br>which you can keep editing afterwards.
 
 ![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757)
-![macOS](https://img.shields.io/badge/runs_on-macOS-555)
+![Mac and Windows](https://img.shields.io/badge/runs_on-Mac_%7C_Windows-555)
 ![MIT licence](https://img.shields.io/badge/licence-MIT-2ea44f)
 
-[Quick start](#quick-start) · [How it works](#how-a-post-comes-together) · [Skills](#skills) · [FAQ](#faq)
+[Requirements](#requirements) · [Quick start](#quick-start) · [How it works](#how-a-post-comes-together) · [Skills](#skills) · [FAQ](#faq)
 
 </div>
 
-The reference can be your own post, a CapCut edit, or any format you've seen work.
+The reference can be your own post, a CapCut edit, or any format you've seen work. Claude only uses your own photos and clips, and writes all the text fresh.
 
-It only uses your own photos and clips, and writes its own text.
+## Requirements
+
+- [Claude Code](https://code.claude.com), in the terminal or the Claude desktop app
+- [Homebrew](https://brew.sh), on a Mac only, for installing tools
+
+Claude installs any other tools it needs, like ffmpeg, the first time they're needed, after asking you.
 
 ## Quick start
 
-1. Install (once):
+1. Install the plugin (once):
    ```
    /plugin marketplace add YehSweeKhim/skills
    /plugin install creator@swee-skills
@@ -29,23 +34,23 @@ It only uses your own photos and clips, and writes its own text.
    ```
    /creator:create-post
    ```
-3. Attach your photos or clips and a reference: a TikTok link, video, screenshots, or a saved look.
-4. Answer a few questions. The first time, it also learns your writing from a few of your captions.
-5. A full post takes some time. It studies the reference and your media before making anything, and asks you to approve the look and the text. For a faster run, choose **quick** when it asks how thorough the review should be.
+3. Attach your photos or clips, plus a reference: a TikTok link, a video, screenshots, or a saved look.
+4. Answer a few questions. The first time, it also learns your writing style from a few of your captions.
+5. Approve the look and the text when asked. A full post takes a while, so if you're short on time, choose **quick** when it asks how thorough the review should be.
 
 ## How a post comes together
 
-1. **Studies the reference:** hook, pacing, text, colours, and sound.
-2. **Picks your best shots** by sharpness and lighting (and steadiness, for clips).
-3. **Offers 2–3 looks:** close to the original, suited to your photos, or more polished.
-4. **Makes the full post** in the look you pick.
-5. **Reviews it as a viewer would:** identifies where people might scroll past, and fixes it.
-6. **Gives you a posting guide:** caption, hashtags, cover, what kind of sound to add, and what to check in your stats.
-7. **Saves the look**, if you want, so your next post can reuse it.
+Once you start a post, Claude works through these steps:
+
+1. **Studies the reference** (`analyze-reference`): hook, pacing, text, colours, and sound.
+2. **Picks your best shots** (`pick-best-media`): measures sharpness and lighting, plus steadiness for clips.
+3. **Offers 2–3 looks** (`design-carousel` or `plan-video`, with `fonts-and-effects`): close to the original, suited to your photos, or more polished.
+4. **Makes the full post** (`design-carousel` or `render-video`): every slide, or the whole video, in the look you chose.
+5. **Reviews it as a viewer would** (`review-as-viewer`): finds where people might scroll past, and fixes it.
+6. **Writes a posting guide** (`create-post`): caption, hashtags, cover, what kind of sound to add, and what to check in your stats.
+7. **Saves the look** (`create-post`): if you'd like, so your next post can start from it.
 
 **Changing a post later:** ask Claude, even in a new session, e.g. "make the slide 3 headline smaller". You'll see a preview before anything changes, and your saved preferences are applied.
-
-**Single steps:** you can also ask for one part without making a full post, e.g. "write 5 hooks for my café video".
 
 ## Skills
 
@@ -55,24 +60,24 @@ Each one runs a whole job, calling the supporting skills below as it goes.
 
 | Skill | What it does | How to start it |
 |---|---|---|
-| [create-post](./skills/create-post/SKILL.md) | Makes a post from a reference and your media, from the first look to the posting guide | Type `/creator:create-post` |
-| [edit-post](./skills/edit-post/SKILL.md) | Edits finished carousels and videos, with previews first and your saved preferences applied | Ask Claude to change a post |
+| [create-post](./skills/create-post/SKILL.md) | Runs the full process above, from reference to posting guide | Type `/creator:create-post` |
+| [edit-post](./skills/edit-post/SKILL.md) | Edits finished carousels and videos | Ask Claude to change a post |
 
 ### Supporting skills
 
-Each handles one step and can also be used on its own: describe what you need, or type its command, e.g. `/creator:design-carousel`.
+Each handles one step, and you can also use any of them on its own. Describe what you need, like "write 5 hooks for my café video", or type the skill's command, like `/creator:plan-video`.
 
 | Skill | What it does |
 |---|---|
 | [analyze-reference](./skills/analyze-reference/SKILL.md) | Works out why a post works |
-| [pick-best-media](./skills/pick-best-media/SKILL.md) | Rates your clips and photos |
-| [design-carousel](./skills/design-carousel/SKILL.md) | Slide text, design, and images |
-| [plan-video](./skills/plan-video/SKILL.md) | Hooks, script, and video looks |
-| [render-video](./skills/render-video/SKILL.md) | Edits, captions, and exports the video |
-| [fonts-and-effects](./skills/fonts-and-effects/SKILL.md) | Free fonts, text effects, and animations |
+| [pick-best-media](./skills/pick-best-media/SKILL.md) | Rates your clips and photos, and picks the best |
+| [design-carousel](./skills/design-carousel/SKILL.md) | Writes, designs, and renders carousel slides |
+| [plan-video](./skills/plan-video/SKILL.md) | Writes hooks and scripts, and plans the video's look |
+| [render-video](./skills/render-video/SKILL.md) | Cuts, captions, and exports the video |
+| [fonts-and-effects](./skills/fonts-and-effects/SKILL.md) | Picks free fonts, text effects, and animations |
 | [review-as-viewer](./skills/review-as-viewer/SKILL.md) | Finds where viewers would scroll past |
-| [creator-profile](./skills/creator-profile/SKILL.md) | Your writing style, plus an optional copy of your speaking voice |
-| [audience-psychology](./skills/audience-psychology/SKILL.md) | Research on attention and writing that the other skills use |
+| [creator-profile](./skills/creator-profile/SKILL.md) | Learns your writing style, and can clone your voice |
+| [audience-psychology](./skills/audience-psychology/SKILL.md) | Provides the research on attention and writing that the other skills use |
 
 ## FAQ
 
@@ -89,19 +94,21 @@ Add a trending sound in TikTok when you post. The posting guide suggests what ki
 - Posts and saved looks: `~/Documents/TikTok/`
 - Your profile: `~/.content-creator/`
 
-To use another folder, tell Claude, e.g. "save my posts in ~/Movies/TikTok". If iCloud syncs your Documents folder, pick a folder outside it so videos don't fill your iCloud storage.
+On Windows, `~` means your user folder, e.g. `C:\Users\you`.
+
+To use another folder, tell Claude, e.g. "save my posts in ~/Videos/TikTok". If iCloud or OneDrive syncs your Documents folder, pick a folder outside it so videos don't fill your cloud storage.
 
 </details>
 
 <details>
 <summary><b>How do I get the post onto my phone?</b></summary>
 
-When you approve a post, you receive a private link in the chat. Open it on your phone and press and hold a slide to save it. If the Claude app doesn't offer this, open the link in a browser. The link requires Claude Code to be signed in with a Claude account.
+When you approve a post, you receive a private link in the chat (this needs Claude Code signed in with a Claude account). Open it on your phone and press and hold a slide to save it. If the Claude app doesn't offer that, open the link in a browser instead.
 
 It can also send posts to:
 
-- **Photos:** an album that syncs to your iPhone via iCloud Photos
-- **A synced folder:** Google Drive, OneDrive, or Dropbox. On Android, back it up to Google Photos.
+- **The Photos app (Mac only):** an album that syncs to your iPhone via iCloud Photos
+- **A synced folder (Mac or Windows):** Google Drive, OneDrive, or Dropbox, which your phone's app can open. On Android, you can back the folder up to Google Photos so posts appear in your gallery.
 
 It asks which you prefer the first time.
 
@@ -117,22 +124,15 @@ No. It runs on your existing Claude plan, and every font it uses is free for com
 <details>
 <summary><b>Can it do voiceovers?</b></summary>
 
-Yes. Optionally, it can clone your voice for voiceovers, free of charge, on Apple Silicon Macs.
+Yes, on Macs with Apple Silicon (M1 or later): it can clone your voice for voiceovers, for free. On other computers, you can record the voiceover yourself.
 
 </details>
 
-## Requirements
+## Feedback
 
-| You need | Notes |
-|---|---|
-| [Claude Code](https://code.claude.com) | In the terminal, or the Code tab of the Claude desktop app |
-| A Mac | Tested on Apple Silicon |
-| [Homebrew](https://brew.sh) and Google Chrome | For installing tools and rendering slides |
-| ffmpeg, yt-dlp, Python, Node, HyperFrames | Offered for install the first time they're needed |
+[Start a discussion](https://github.com/YehSweeKhim/skills/discussions) for questions, ideas, or to share what you made, or [open an issue](https://github.com/YehSweeKhim/skills/issues) if something breaks.
 
-## Help shape what's next
-
-I'm considering a phone app, where you upload your photos and a TikTok and get a finished post back with no setup. If you'd use it, or have feedback, [start a discussion](https://github.com/YehSweeKhim/skills/discussions).
+I'm also considering a phone app, where you upload your photos and a TikTok and get a finished post back with no setup. If you'd use it, say so in a discussion.
 
 ## Licence
 
