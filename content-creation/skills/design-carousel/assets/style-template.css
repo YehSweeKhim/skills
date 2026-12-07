@@ -1,0 +1,90 @@
+/* Carousel style template: STRUCTURE ONLY. Copy to slides/style.css, then make
+   it this post's look: set every variable from the chosen direction, restyle
+   treatments to match the reference, add roles it needs. Values below are
+   placeholders. Slide HTML uses only these classes. Sizes: 1080 px wide. */
+
+/* 1. Direction: fonts (from fonts-and-effects) and colours (hex from direction.md) */
+@import url("FONT_CSS_DISPLAY");   /* path to the display face's fonts.css */
+@import url("FONT_CSS_TEXT");      /* path to the text face's fonts.css */
+
+:root {
+  /* Non-Latin text: add its script face after the family,
+     e.g. "DM Sans", "Noto Sans SC", sans-serif */
+  --font-display: "Display Family", sans-serif;
+  --font-text: "Text Family", sans-serif;
+  --weight-display: 800;
+  --weight-text: 500;
+  --weight-strong: 700;
+
+  --ink: #FFFFFF;          /* text on photos */
+  --ink-dark: #1A1A1A;     /* text on light backings */
+  --accent: #F7C65A;       /* highlights, pills, markers */
+  --backing: #1A1A1A;      /* boxes, scrims, strokes */
+  --backing-alpha: 0.72;
+
+  --margin: 80px;
+
+  /* Type scale (ratio ~1.25). Tune per direction, keep the steps. */
+  --size-title: 112px;
+  --size-header: 76px;
+  --size-subheader: 48px;
+  --size-body: 38px;
+  --size-label: 40px;
+  --size-caption: 30px;
+}
+
+/* 2. Slide frame */
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 100vw; height: 100vh; overflow: hidden; }
+body { position: relative; font-family: var(--font-text); color: var(--ink);
+       -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: break-word; }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.block { position: absolute; left: var(--margin); right: var(--margin);
+         display: flex; flex-direction: column; gap: 18px; }
+
+/* 3. Text roles: one per kind of text */
+.title {        /* cover headline: the biggest text in the post */
+  font-family: var(--font-display); font-weight: var(--weight-display);
+  font-size: var(--size-title); line-height: 1.02; letter-spacing: -0.015em;
+  text-wrap: balance; }
+.header {       /* slide headline */
+  font-family: var(--font-display); font-weight: var(--weight-display);
+  font-size: var(--size-header); line-height: 1.06; letter-spacing: -0.01em;
+  text-wrap: balance; }
+.subheader {    /* the line under a title or header */
+  font-family: var(--font-text); font-weight: var(--weight-strong);
+  font-size: var(--size-subheader); line-height: 1.18; text-wrap: balance; }
+.body {         /* paragraph: notes, tips, verdicts */
+  font-family: var(--font-text); font-weight: var(--weight-text);
+  font-size: var(--size-body); line-height: 1.36; max-width: 28ch; text-wrap: pretty; }
+.label {        /* place or item name, e.g. "📍 corner bakery" */
+  font-family: var(--font-text); font-weight: var(--weight-strong);
+  font-size: var(--size-label); line-height: 1.15; letter-spacing: 0.005em; }
+.caption {      /* small print: area, price, a quick tip */
+  font-family: var(--font-text); font-weight: var(--weight-text);
+  font-size: var(--size-caption); line-height: 1.3; opacity: 0.92; }
+.closer {       /* last-slide sign-off or call to save */
+  font-family: var(--font-display); font-weight: var(--weight-display);
+  font-size: var(--size-header); line-height: 1.04; text-wrap: balance; }
+
+/* 4. Treatments: add to a role, e.g. class="label on-photo" */
+.on-photo {     /* light text straight on a photo */
+  color: var(--ink); -webkit-text-stroke: calc(0.05em + 1px) var(--backing);
+  paint-order: stroke fill; text-shadow: 0 0.04em 0.16em rgba(0, 0, 0, 0.45); }
+.box {          /* text on a translucent block */
+  align-self: flex-start; padding: 0.45em 0.7em; border-radius: 22px;
+  background: color-mix(in srgb, var(--backing) calc(var(--backing-alpha) * 100%), transparent);
+  color: var(--ink); }
+.pill {         /* short tag in an accent capsule */
+  align-self: flex-start; padding: 0.3em 0.85em; border-radius: 999px;
+  background: var(--accent); color: var(--ink-dark); }
+.tape {         /* scrapbook strip */
+  align-self: flex-start; padding: 0.3em 0.8em; transform: rotate(-2.5deg);
+  background: color-mix(in srgb, var(--accent) 78%, transparent); color: var(--ink-dark); }
+.marker {       /* highlight a keyword: <span class="marker"> */
+  background: var(--accent); color: var(--ink-dark); -webkit-text-stroke: 0;
+  text-shadow: none; padding: 0 0.18em; border-radius: 0.18em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.scrim-top, .scrim-bottom { position: absolute; left: 0; right: 0; height: 45%; pointer-events: none; }
+.scrim-top { top: 0; background: linear-gradient(rgba(0,0,0,0.55), transparent); }
+.scrim-bottom { bottom: 0; background: linear-gradient(transparent, rgba(0,0,0,0.6)); }

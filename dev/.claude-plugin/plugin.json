@@ -1,0 +1,16 @@
+{
+  "name": "dev",
+  "version": "0.1.0",
+  "description": "Audit a codebase against the latest best practices for its stack, or stress-test a feature spec before implementation, with ranked HTML reports and one-at-a-time walkthroughs.",
+  "author": {
+    "name": "swee"
+  },
+  "license": "MIT",
+  "keywords": [
+    "code-review",
+    "audit",
+    "spec",
+    "best-practices",
+    "context7"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "swee-skills",
+  "owner": {
+    "name": "swee"
+  },
+  "plugins": [
+    {
+      "name": "creator",
+      "source": "./content-creation",
+      "description": "TikTok video and carousel creation from references."
+    },
+    {
+      "name": "dev",
+      "source": "./dev",
+      "description": "Codebase and spec audits with live best-practice docs."
+    }
+  ],
+  "description": "swee's Claude Code plugins"
+}

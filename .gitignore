@@ -1,0 +1,10 @@
+# Drafts and downloads created when sessions run here
+/posts/
+.DS_Store
+
+# Private notes
+/GROWTH.md
+
+# Python caches
+__pycache__/
+*.pyc
