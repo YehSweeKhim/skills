@@ -13,11 +13,11 @@ description: Render a TikTok video from an edit decision list with ffmpeg plus H
 
 1. **Tools.** Check each and install missing ones on the user's go-ahead:
 
-   | Tool | Check | Install |
+   | Tool | Check | Install (Mac / Windows) |
    |---|---|---|
-   | ffmpeg 6.1+ | `ffmpeg -version` | `brew install ffmpeg` |
-   | Python 3.10+ | `python3 --version` | `brew install python@3.12` |
-   | Node 22+ | `node -v` | `brew install node` |
+   | ffmpeg 6.1+ | `ffmpeg -version` | `brew install ffmpeg` / `winget install Gyan.FFmpeg` |
+   | Python 3.10+ | `python3 --version` (Windows: `python --version`) | `brew install python@3.12` / `winget install Python.Python.3.12` |
+   | Node 22+ | `node -v` | `brew install node` / `winget install OpenJS.NodeJS.LTS` |
    | HyperFrames skills | `hyperframes*` folder in `.claude/skills/` or `~/.claude/skills/` | `npx skills add heygen-com/hyperframes` |
    | ffmpeg-skill | its `doctor` command passes | `npx ffmpeg-skill setup` |
 

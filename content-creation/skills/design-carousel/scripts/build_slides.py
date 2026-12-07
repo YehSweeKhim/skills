@@ -54,10 +54,45 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+def find_browser():
+    """Chrome, Edge, Chromium, or Brave on macOS, Windows, or Linux; CHROME_PATH overrides."""
+    if os.environ.get("CHROME_PATH"):
+        if not os.path.isfile(os.environ["CHROME_PATH"]):
+            sys.exit(f"CHROME_PATH points to {os.environ['CHROME_PATH']}, which doesn't exist.")
+        return os.environ["CHROME_PATH"]
+    pf, pf86, local = (os.environ.get(k, "") for k in ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA"))
+    candidates = [
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+        "/Applications/Chromium.app/Contents/MacOS/Chromium",
+        "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+        rf"{pf}\Google\Chrome\Application\chrome.exe",
+        rf"{pf86}\Google\Chrome\Application\chrome.exe",
+        rf"{local}\Google\Chrome\Application\chrome.exe",
+        rf"{pf86}\Microsoft\Edge\Application\msedge.exe",
+        rf"{pf}\Microsoft\Edge\Application\msedge.exe",
+    ]
+    for c in candidates:
+        if c and os.path.isfile(c):
+            return c
+    for name in ("google-chrome", "chromium", "chromium-browser", "microsoft-edge", "chrome", "msedge"):
+        if shutil.which(name):
+            return shutil.which(name)
+    sys.exit("No Chrome or Edge found. Install Google Chrome (on a Mac: brew install --cask google-chrome), "
+             "or set CHROME_PATH to your browser.")
+
+
+CHROME = None  # resolved on first use by browser()
+
+
+def browser():
+    global CHROME
+    CHROME = CHROME or find_browser()
+    return CHROME
 
 # Runs in the page once fonts load; writes findings as JSON into <pre id="__check">.
 CHECK_JS = """<script>
@@ -146,7 +181,7 @@ def check(spec, root, html_dir, stylesheet, only, w, h):
         sid = slide["id"]
         page = html_dir / f"_check-{sid}.html"
         page.write_text(slide_html(slide, root, html_dir, stylesheet).replace("</body>", CHECK_JS + "</body>"))
-        dom = subprocess.run([CHROME, "--headless", "--disable-gpu", "--allow-file-access-from-files",
+        dom = subprocess.run([browser(), "--headless", "--disable-gpu", "--allow-file-access-from-files",
                               "--virtual-time-budget=3000", f"--window-size={w},{h}", "--dump-dom", page.as_uri()],
                              capture_output=True, text=True).stdout
         page.unlink()
@@ -173,7 +208,7 @@ def compare(variants_path, root, html_dir, default_style, w, h):
         page = html_dir / f"_compare-{tag}.html"
         page.write_text(slide_html(slide, root, html_dir, slide.get("stylesheet", default_style)))
         png = out_dir / f"compare-{tag}.png"
-        subprocess.run([CHROME, "--headless", "--disable-gpu", "--hide-scrollbars",
+        subprocess.run([browser(), "--headless", "--disable-gpu", "--hide-scrollbars",
                         "--allow-file-access-from-files", "--virtual-time-budget=3000",
                         f"--window-size={w},{h}", f"--screenshot={png}", page.as_uri()], capture_output=True)
         page.unlink()
@@ -221,7 +256,7 @@ def main():
         page = html_dir / f"{sid}{suffix}.html"
         page.write_text(slide_html(slide, root, html_dir, stylesheet))
         png = out_dir / f"{sid}{suffix}.png"
-        subprocess.run([CHROME, "--headless", "--disable-gpu", "--hide-scrollbars",
+        subprocess.run([browser(), "--headless", "--disable-gpu", "--hide-scrollbars",
                         "--allow-file-access-from-files", "--virtual-time-budget=3000",
                         f"--window-size={w},{h}", f"--screenshot={png}", page.as_uri()],
                        capture_output=True)
@@ -230,10 +265,12 @@ def main():
     if "--sheet" in args and not sample:
         pngs = sorted((root / "out/slides").glob("*.png"))
         if pngs:
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-pattern_type", "glob",
-                            "-i", str(root / "out/slides/*.png"),
+            listing = root / "out" / "contact-sheet.txt"
+            listing.write_text("ffconcat version 1.0\n" + "".join(f"file '{p.as_posix()}'\n" for p in pngs))
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(listing),
                             "-vf", f"scale=270:-2,tile={min(4, len(pngs))}x{-(-len(pngs) // 4)}:padding=6:color=white",
                             "-frames:v", "1", str(root / "out/contact-sheet.png")])
+            listing.unlink()
             built.append(str(root / "out/contact-sheet.png"))
     print("\n".join(built))
     sys.exit(1 if any(b.startswith("FAILED") for b in built) else 0)

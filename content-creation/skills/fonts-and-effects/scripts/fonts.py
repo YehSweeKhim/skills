@@ -29,6 +29,8 @@ prints OK or MISSING per family:weight; exit code 1 when any is missing.
 import json
 import pathlib
 import re
+import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -37,7 +39,41 @@ import urllib.request
 CACHE = pathlib.Path.home() / ".content-creator" / "fonts"
 USED = pathlib.Path.home() / ".content-creator" / "fonts-used.txt"
 GF_META = pathlib.Path.home() / ".content-creator" / "cache" / "google-fonts.json"
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+def find_browser():
+    """Chrome, Edge, Chromium, or Brave on macOS, Windows, or Linux; CHROME_PATH overrides."""
+    if os.environ.get("CHROME_PATH"):
+        if not os.path.isfile(os.environ["CHROME_PATH"]):
+            sys.exit(f"CHROME_PATH points to {os.environ['CHROME_PATH']}, which doesn't exist.")
+        return os.environ["CHROME_PATH"]
+    pf, pf86, local = (os.environ.get(k, "") for k in ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA"))
+    candidates = [
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+        "/Applications/Chromium.app/Contents/MacOS/Chromium",
+        "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+        rf"{pf}\Google\Chrome\Application\chrome.exe",
+        rf"{pf86}\Google\Chrome\Application\chrome.exe",
+        rf"{local}\Google\Chrome\Application\chrome.exe",
+        rf"{pf86}\Microsoft\Edge\Application\msedge.exe",
+        rf"{pf}\Microsoft\Edge\Application\msedge.exe",
+    ]
+    for c in candidates:
+        if c and os.path.isfile(c):
+            return c
+    for name in ("google-chrome", "chromium", "chromium-browser", "microsoft-edge", "chrome", "msedge"):
+        if shutil.which(name):
+            return shutil.which(name)
+    sys.exit("No Chrome or Edge found. Install Google Chrome (on a Mac: brew install --cask google-chrome), "
+             "or set CHROME_PATH to your browser.")
+
+
+CHROME = None  # resolved on first use by browser()
+
+
+def browser():
+    global CHROME
+    CHROME = CHROME or find_browser()
+    return CHROME
 
 
 def fetch(url):
@@ -216,7 +252,7 @@ def cmd_specimen(args):
             + "".join(rows) + "</body></html>")
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as fh:
         fh.write(page)
-    subprocess.run([CHROME, "--headless", "--disable-gpu", "--hide-scrollbars",
+    subprocess.run([browser(), "--headless", "--disable-gpu", "--hide-scrollbars",
                     "--allow-file-access-from-files", "--virtual-time-budget=15000", f"--window-size=1160,{165 * len(rows) + 100}",
                     f"--screenshot={out}", pathlib.Path(fh.name).as_uri()], capture_output=True)
     print(out if out.exists() else "specimen failed")
@@ -232,7 +268,7 @@ def cmd_check(specs):
     html = f"<html><head>{links}</head><body>{spans}<script>{script}</script></body></html>"
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as fh:
         fh.write(html)
-    dom = subprocess.run([CHROME, "--headless", "--disable-gpu", "--allow-file-access-from-files",
+    dom = subprocess.run([browser(), "--headless", "--disable-gpu", "--allow-file-access-from-files",
                           "--virtual-time-budget=8000", "--dump-dom", pathlib.Path(fh.name).as_uri()],
                          capture_output=True, text=True).stdout
     m = re.search(r'data-result="([^"]*)"', dom)

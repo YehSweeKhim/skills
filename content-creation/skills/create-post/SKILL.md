@@ -36,10 +36,10 @@ Project folder: `<workspace>/posts/<slug>/` (workspace from the creator profile)
 7. **To the phone.**
    - **In the chat**, when the Artifact tool is available: `python3 "${CLAUDE_SKILL_DIR}"/scripts/phone_page.py <scratchpad>/<slug>-phone "<post title>" <final files in order>` builds a page of the numbered slides (or the video); publish it as a private artifact with the printed files and give the link. It opens at once in the Claude app, where each slide can be held and saved. Republish the same page after an edit.
    - **Also**, per the profile setting `phone:`:
-     - `photos` (iPhone with iCloud Photos): `osascript "${CLAUDE_SKILL_DIR}"/scripts/to_photos.applescript "TikTok · <slug>" <files>` adds them to that album in the Mac's Photos app, and iCloud Photos brings them to the camera roll;
+     - `photos` (Mac only, for an iPhone with iCloud Photos): `osascript "${CLAUDE_SKILL_DIR}"/scripts/to_photos.applescript "TikTok · <slug>" <files>` adds them to that album in the Mac's Photos app, and iCloud Photos brings them to the camera roll;
      - `folder <path>` (any phone): `python3 "${CLAUDE_SKILL_DIR}"/scripts/to_folder.py <path> <slug> <files>` copies them into a folder that Google Drive, OneDrive, or Dropbox syncs. On Android, setting that folder to back up to Google Photos (in Google Drive for desktop) puts them in the gallery.
 
-     Without the setting, ask once with `AskUserQuestion` (chat link only; also the Photos app, for iPhone; also a synced folder, asking its path) and save the answer under `## Settings`.
+     Without the setting, ask once with `AskUserQuestion` (chat link only; also the Photos app, offered on a Mac only; also a synced folder, asking its path) and save the answer under `## Settings`.
 
    **Done when** the creator has the link (or the Artifact tool is unavailable) and each `phone:` script reports every file placed or copied.
 

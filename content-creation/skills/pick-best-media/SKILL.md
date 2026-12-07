@@ -11,7 +11,7 @@ Measure first, judge second: the scripts measure every clip and photo, then you 
 
 ## Steps
 
-1. **Tools.** Check `ffmpeg -version` (6.1+). When missing, show `brew install ffmpeg` and install on the user's go-ahead. **Done when** it answers.
+1. **Tools.** Check `ffmpeg -version` (6.1+). When missing, show the install command (Mac: `brew install ffmpeg`; Windows: `winget install Gyan.FFmpeg`) and install on the user's go-ahead. **Done when** it answers.
 2. **Measure.** Run the scorer for the media type:
    - clips: `python3 "${CLAUDE_SKILL_DIR}"/scripts/score_clips.py media/*.mp4 -o analysis/scores.json`
    - photos: `python3 "${CLAUDE_SKILL_DIR}"/scripts/score_photos.py media/* -o analysis/scores.json`

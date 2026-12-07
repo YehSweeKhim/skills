@@ -8,7 +8,7 @@ Per photo:
   exposure     0..1, 1 = tones well spread (10th/90th luma percentiles away from the clip points)
   brightness   mean luma 0..255
   duplicate_of earlier photo whose 64-bit difference hash is within 6 bits
-HEIC files are converted with macOS `sips`. Measurements are cached by file content in
+HEIC files are converted with macOS `sips`, or pillow-heif / ffmpeg elsewhere. Measurements are cached by file content in
 ~/.content-creator/cache/photos/, so re-runs only measure new photos.
 Requires ffmpeg >= 6.0. Standard library only.
 """
@@ -16,6 +16,7 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -59,12 +60,26 @@ def ffmpeg_stderr(args):
 
 
 def to_readable(src, tmp):
-    if src.suffix.lower() in {".heic", ".heif"}:
-        out = Path(tmp) / (src.stem + ".jpg")
+    """HEIC/HEIF -> JPEG: macOS sips, else pillow-heif (pip install pillow-heif), else ffmpeg."""
+    if src.suffix.lower() not in {".heic", ".heif"}:
+        return src
+    out = Path(tmp) / (src.stem + ".jpg")
+    if shutil.which("sips"):
         subprocess.run(["sips", "-s", "format", "jpeg", str(src), "--out", str(out)],
                        capture_output=True, check=True)
         return out
-    return src
+    try:
+        from pillow_heif import register_heif_opener
+        from PIL import Image
+        register_heif_opener()
+        Image.open(src).convert("RGB").save(out, quality=95)
+        return out
+    except ImportError:
+        pass
+    p = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), str(out)], capture_output=True)
+    if p.returncode != 0 or not out.exists():
+        raise RuntimeError(f"Cannot read {src.name}: run `pip install pillow-heif` and try again.")
+    return out
 
 
 def measure(path):

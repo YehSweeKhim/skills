@@ -9,7 +9,7 @@
   - voiceover: the beat's line length in `media/voiceover.wav`, measured with `silencedetect`;
   - original audio: start and end inside measured silences, so no sentence is cut;
   - music-led: the song's beat grid.
-- **Beat grid:** when the creator sent a song clip, measure beats with `aubio beat <clip>` (`brew install aubio`) and cut on them. Record the clip's first-beat offset as `song_offset`.
+- **Beat grid:** when the creator sent a song clip, measure beats with `aubio beat <clip>` (`brew install aubio` on Mac, `pip install aubio` on Windows) and cut on them. Record the clip's first-beat offset as `song_offset`.
 - **Variety:** adjacent beats use different shots.
 
 ## `edl.json`

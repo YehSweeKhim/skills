@@ -1,6 +1,6 @@
 # Voice clone
 
-Generates voiceovers in the creator's **own** voice, from references they record themselves. It runs locally and free on Apple Silicon, using Chatterbox (MIT licence).
+Generates voiceovers in the creator's **own** voice, from references they record themselves. It runs locally and free on Apple Silicon Macs, using Chatterbox (MIT licence). On other computers, tell the creator voice cloning is Mac-only and offer recording the voiceover themselves.
 
 ## First use
 1. **Install.** Use a Python 3.10+ environment (`brew install python@3.12`, then a venv in `~/.content-creator/voice/.venv`), then `pip install chatterbox-mlx`. Read `--help` for its current CLI; the reference clip is passed with `--voice`. **Done when** a test line renders.

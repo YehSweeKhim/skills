@@ -11,7 +11,7 @@ Distil each reference into its **concept**: the transferable recipe behind the p
 
 ## Steps
 
-1. **Tools.** Check `yt-dlp --version` and `ffmpeg -version` (6.1+). When missing, show `brew install yt-dlp ffmpeg` and install on the user's go-ahead. **Done when** both answer.
+1. **Tools.** Check `yt-dlp --version` and `ffmpeg -version` (6.1+). When missing, show the install command (Mac: `brew install yt-dlp ffmpeg`; Windows: `winget install yt-dlp.yt-dlp Gyan.FFmpeg`) and install on the user's go-ahead. **Done when** both answer.
 2. **Fetch.** Follow [`references/fetch.md`](references/fetch.md). **Done when** every reference is on disk with its post metadata, or the user has supplied screenshots for the ones that failed.
 3. **See.** Videos: follow [`references/video.md`](references/video.md). Carousels: read every slide image in order, plus the post caption. **Done when** every contact sheet or slide has been viewed.
 4. **Brief.** Write `brief.md` from the template below: one column per reference, then a **Synthesis** column naming what they share. The synthesis is the concept. **Done when** every row holds an observed value for every reference, or `n/a` with the reason.
