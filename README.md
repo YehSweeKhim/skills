@@ -39,6 +39,26 @@ claude plugin update creator@swee-skills
 claude plugin update dev@swee-skills
 ```
 
+## Security scan
+
+To check the skills for security problems, install [Cisco's Skill Scanner](https://github.com/cisco-ai-defense/skill-scanner) once (needs [uv](https://docs.astral.sh/uv/)):
+
+```
+uv tool install cisco-ai-skill-scanner
+uv tool update-shell
+```
+
+Then open a new terminal and run it from the repo folder:
+
+```
+skill-scanner scan-all dev/skills --recursive --use-behavioral
+skill-scanner scan-all content-creation/skills --recursive --use-behavioral
+```
+
+You can ignore warnings about `__pycache__` files, which are temporary files Python creates.
+
+Once installed, the scanner also runs automatically when Claude Code edits a skill here.
+
 ## Feedback and bugs
 
 - **Questions, ideas, or something you made:** [start a discussion](https://github.com/YehSweeKhim/skills/discussions).
