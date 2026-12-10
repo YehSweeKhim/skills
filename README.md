@@ -30,14 +30,14 @@ Each plugin's README explains how to use it.
 
 ## Updating
 
-If you're not seeing recent changes, update by running this in your terminal:
+To get updates automatically, run `/plugin` in Claude Code, go to **Marketplaces**, select `swee-skills`, and turn on auto-update.
+
+To update manually, run the line for each plugin you installed in your terminal, then restart Claude Code:
 
 ```
-claude plugin marketplace update swee-skills
 claude plugin update creator@swee-skills
+claude plugin update dev@swee-skills
 ```
-
-Use `dev@swee-skills` for the dev plugin, then restart Claude Code.
 
 ## Feedback and bugs
 
