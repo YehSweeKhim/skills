@@ -14,7 +14,7 @@
 | Plugin | For | What it does |
 |---|---|---|
 | **[Creator](./content-creation/README.md)** | Creators | Recreate any TikTok style with your own photos and words, as photo carousels or videos. |
-| **[Dev](./dev/README.md)** | Developers | Audit your plan, tickets, and code, then improve them together. Also writes and reviews READMEs. |
+| **[Dev](./dev/README.md)** | Developers | Audit your plan, tickets, and code, then improve them together. Also writes READMEs and commit messages. |
 
 ## Install
 

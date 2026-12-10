@@ -4,7 +4,7 @@
 
 ### Audit your plan, tickets, and code, then improve them together.
 
-Each audit ranks what it finds, then works through it with you, one item at a time.<br>It also writes and reviews READMEs.
+Each audit ranks what it finds, then works through it with you, one item at a time.<br>It also writes READMEs and commit messages.
 
 ![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757)
 ![MIT licence](https://img.shields.io/badge/licence-MIT-2ea44f)
@@ -25,7 +25,7 @@ Each audit ranks what it finds, then works through it with you, one item at a ti
 
 ## Skills
 
-The audits run only when you type them, and follow the order you build in: `audit-stack` on a plan, `audit-spec` on a ticket, then `audit-codebase` on the code. `write-readme` also starts when you ask Claude to write or review a README.
+The audits run only when you type them, and follow the order you build in: `audit-stack` on a plan, `audit-spec` on a ticket, then `audit-codebase` on the code. `write-readme` and `write-commit` also start when you ask Claude to write a README or commit your changes.
 
 | Skill | Use it to |
 |---|---|
@@ -33,6 +33,7 @@ The audits run only when you type them, and follow the order you build in: `audi
 | [`/dev:audit-spec`](./skills/audit-spec/SKILL.md) | Check a feature ticket **before** you build it: gaps in validation and security, slow data loading, version mismatches, missed edge cases, and acceptance criteria you can't test |
 | [`/dev:audit-codebase`](./skills/audit-codebase/SKILL.md) | Check code against the **current official best practices for your stack**, plus correctness, readability, architecture, security, and performance |
 | [`/dev:write-readme`](./skills/write-readme/SKILL.md) | Write, revise, or review a README |
+| [`/dev:write-commit`](./skills/write-commit/SKILL.md) | Commit your changes with short, consistent [Conventional Commits](https://www.conventionalcommits.org) messages |
 
 ## Requirements
 
@@ -50,12 +51,13 @@ The audits run only when you type them, and follow the order you build in: `audi
    /plugin install mattpocock-skills@claude-plugins-official
    /plugin install context7@claude-plugins-official
    ```
-2. Run an audit, or write a README:
+2. Run an audit, write a README, or commit:
    ```
    /dev:audit-stack docs/plan.md
    /dev:audit-spec docs/tickets/add-search.md
    /dev:audit-codebase changes since main
    /dev:write-readme
+   /dev:write-commit
    ```
 
 ## Updating
