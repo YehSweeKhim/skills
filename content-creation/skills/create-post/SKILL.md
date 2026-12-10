@@ -23,7 +23,7 @@ Project folder: `<workspace>/posts/<slug>/` (workspace from the creator profile)
 
 1. **Inputs.** Files attached from a phone land in `~/.claude/uploads/`: copy the ones named in this conversation into the project folder's `refs/` (references) or `media/` (the user's own), asking which is which when the message does not say. Sort the user's media: clips → video flow; photos → carousel flow; photos with a video reference → offer a carousel or a photo-slideshow video. Load `creator-profile`; when `~/.content-creator/profile.md` is missing, run its setup first. **Done when** the format is decided and the profile exists.
 2. **Lite path.** When the request is one production task (caption this, export this, pick my best photos), load that one skill, do it, and stop. **Done when** that skill's own last step is done.
-3. **Flow.** Follow [`flows/video.md`](flows/video.md) or [`flows/carousel.md`](flows/carousel.md) stage by stage. **Done when** the user approves the final output at the flow's last gate.
+3. **Flow.** Follow [`flows/video.md`](flows/video.md) or [`flows/carousel.md`](flows/carousel.md) stage by stage. At any gate where the creator writes or rewords text, run the **Own words** step of `creator-profile` in that same turn. **Done when** the user approves the final output at the flow's last gate.
 4. **Post kit.** Write `post-kit.md` per [`references/post-kit.md`](references/post-kit.md). **Done when** every section is filled or marked n/a with its reason.
 5. **Save the look.** Offer to save the approved look as a named style in `<workspace>/styles/<name>/`:
    - the stylesheet (`slides/style.css`, or the video composition's stylesheet) and the chosen direction from `direction.md`;

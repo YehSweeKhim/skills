@@ -38,6 +38,16 @@ Claude installs any other tools it needs, like ffmpeg, the first time they're ne
 4. Answer a few questions. The first time, it also learns your writing style from a few of your captions.
 5. Approve the look and the text when asked. A full post takes a while, so if you're short on time, choose **quick** when it asks how thorough the review should be.
 
+## Updating
+
+To get updates automatically, run `/plugin` in Claude Code, go to **Marketplaces**, select `swee-skills`, and turn on auto-update.
+
+To update manually, run this in your terminal, then restart Claude Code:
+
+```
+claude plugin update creator@swee-skills
+```
+
 ## How a post comes together
 
 Once you start a post, Claude works through these steps:

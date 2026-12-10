@@ -1,6 +1,6 @@
 ---
 name: edit-post
-description: Change a finished TikTok post or one in progress (carousel slides or video), starting from the creator's saved likes and dislikes and the post's own history. Use when the user asks to edit, fix, tweak, restyle, or update a post, slide, caption, or video.
+description: Change a finished TikTok post or one in progress (carousel slides or video), starting from the creator's saved likes and dislikes and the post's own history. Use for any change to a post's wording, captions, slide text, cover, fonts, layout, photos, or video, including when the user pastes their own rewritten text.
 ---
 
 # Edit a post
@@ -21,12 +21,11 @@ Every edit starts from what is already known, so the creator never repeats a pre
 
    Every option already follows the recalled rules; a request that contradicts a rule is previewed as asked, naming the rule it would replace. Carousels: `python3 "${CLAUDE_SKILL_DIR}"/../design-carousel/scripts/build_slides.py slides.json --compare samples/variants.json` puts the variants side by side in one half-size image (a variant may carry its own `stylesheet`). Videos: `render-video` sample mode on the affected 5 s, or one still per option when only text or colour changes. Show every preview in one message, with one `AskUserQuestion` per change (options A, B, C; the closest to the request first). When the user says to apply directly, skip to step 4. **Done when** the user has picked for every change.
 4. **Apply.** Write the picks into the sources in one pass, yourself. A pick that sets a style (font, size, colour, label format) goes to every slide or beat of that kind, so the post stays one set. Rebuild only what changed and run the automatic checks (for carousels, `build_slides.py slides.json --check` until it prints `check: no problems`; for video, `render-video`'s verify step). **Done when** the checks pass.
-5. **Show.** The changed slides or beats, plus the contact sheet when layout moved, asking for anything else in the same message. Repeat from step 3 for new changes. **Done when** the user approves.
-6. **Record and send.**
-   - Log each change in the post's `decisions.md`, and its before → after, with the creator's reason when given, in `edits.md`.
-   - Update the phone copies per `create-post` step 7 (the chat link republished; Photos or folder copies under a `v2` name).
+5. **Show and record.** Show the changed slides or beats, plus the contact sheet when layout moved, asking for anything else in the same message. In the same turn, record this round: log each change in the post's `decisions.md` and its before → after, with the creator's reason when given, in `edits.md`; when the creator wrote or reworded any text themselves, run the **Own words** step of `creator-profile`. Repeat from step 3 for new changes. **Done when** the user approves and every round is recorded.
+6. **Lessons and send.**
    - Run the Lessons step of `creator-profile` on this session's changes, so the next post starts with them.
+   - Update the phone copies per `create-post` step 7 (the chat link republished; Photos or folder copies under a `v2` name).
 
-   **Done when** the logs are written, the phone copies are updated, and the Lessons step is done.
+   **Done when** the Lessons step is done and the phone copies are updated.
 
 A cold reviewer (`review-as-viewer`) runs only when the user asks, or when the change rewrites most of the post.
