@@ -11,7 +11,7 @@ Each pointer is also a check: the README is done when every one holds.
 
 ## Sections
 
-- Use the usual order, keeping only the sections that apply: intro, requirements, quick start, how it works, features, FAQ, feedback, licence.
+- Use the usual order, keeping only the sections that apply: intro, requirements, quick start, updating, how it works, features, FAQ, feedback, licence.
 - Each section answers a question the reader has. Material for the author, such as a roadmap, becomes one line in Feedback.
 - Requirements come before installing. List only what readers set up themselves, each as "name, for purpose"; tools installed later for them go in one sentence after the list.
 - Quick start steps are actions the reader takes, with commands in code blocks, and they stop once it works the first time. Fuller usage goes in separate docs, linked with a line on what each holds.
@@ -19,7 +19,7 @@ Each pointer is also a check: the README is done when every one holds.
 - Feedback says where to get help and how to contribute, linking a CONTRIBUTING file if one exists.
 - The licence section names the licence and says in a sentence what readers may do with the project.
 - Past three or four screens, add section links under the intro. Past about ten, move detail into separate files.
-- In a repo of several packages, each package README stands alone, and the root lists the packages with how to install and update them.
+- In a repo of several packages, each package README stands alone, including how to install and update it, and the root lists the packages with the same.
 
 ## Accuracy
 

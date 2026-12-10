@@ -58,6 +58,16 @@ The audits run only when you type them, and follow the order you build in: `audi
    /dev:write-readme
    ```
 
+## Updating
+
+To get updates automatically, run `/plugin` in Claude Code, go to **Marketplaces**, select `swee-skills`, and turn on auto-update.
+
+To update manually, run this in your terminal, then restart Claude Code:
+
+```
+claude plugin update dev@swee-skills
+```
+
 ## What happens in an audit
 
 1. A separate agent reads the plan, ticket, or code, keeping your main conversation short.

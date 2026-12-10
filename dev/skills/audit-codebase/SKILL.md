@@ -24,12 +24,15 @@ Every finding carries exactly one label:
 ## Steps
 
 1. **Audit.** Dispatch a fresh subagent, the **Codebase Auditor**, so scans, doc queries, and test runs stay out of this conversation. Its prompt names: the scope (diff base or modules); the absolute paths of [`references/review-checklist.md`](references/review-checklist.md) (follow Steps A–E) and [`references/report.md`](references/report.md) (write the report); and the severity labels above. It returns at most 200 words: the detected stack with installed versions, finding counts per severity and axis, each candidate's title and files, and the report path. **Done when** the report exists and passes these checks:
-   - test and build output is attached;
+   - test and build output is attached, including the fresh-copy run;
+   - every safeguard has a verdict;
    - every Framework Alignment verdict cites a Baseline rule and its source;
    - every Critical and Required finding carries evidence;
-   - each candidate is one change, and a finding that contradicts a repo standard or ADR says so.
+   - each candidate is one change, and a finding that contradicts a repo standard or ADR says so;
+   - every Critical, Required, and Optional candidate answers all six **In plain words** questions with its technical terms defined, and has a fitting illustration per `report.md`;
+   - every Critical and Required candidate also has a **How it breaks** walk.
 2. **Present.** Open the report (`open` on macOS, `xdg-open` on Linux, `start` on Windows) and give the user its absolute path. **Done when** the user has the report.
-3. **Walk through.** One candidate per round, in rank order, starting with the Top Recommendation: give its title, severity and axis, problem, and proposed fix, then ask "Fix it now, skip, defer, or pick another?"
+3. **Walk through.** One candidate per round, in rank order, starting with the Top Recommendation: give its title, severity and axis, then its six **In plain words** answers per `report.md` (re-draw the candidate's diagram inline as Mermaid when it helps), then ask "Fix it now, skip, defer, or pick another?"
    - **Fix:** follow [`references/fix-flow.md`](references/fix-flow.md), then mark it `Fixed` with the commit SHA.
    - **Skip:** mark it `Skipped` with the user's reason. When a future audit would need that reason, offer to record it as an ADR.
    - **Defer:** mark it `Deferred` with what it waits on.

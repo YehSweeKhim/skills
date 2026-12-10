@@ -1,6 +1,6 @@
 # Codebase Auditor: Review Checklist
 
-Read by the **Codebase Auditor** subagent only. Work through Steps A–E in order. The audit is complete when every Baseline rule has a verdict, every axis has been applied to every file in scope, and every finding carries one severity label (Critical, Required, Optional, Nit, FYI) as defined in the skill's `SKILL.md`.
+Read by the **Codebase Auditor** subagent only. Work through Steps A–E in order. The audit is complete when every Baseline rule and every safeguard has a verdict, the fresh-copy run is recorded, every axis has been applied to every file in scope, and every finding carries one severity label (Critical, Required, Optional, Nit, FYI) as defined in the skill's `SKILL.md`.
 
 ## Precedence
 
@@ -16,6 +16,7 @@ Read by the **Codebase Auditor** subagent only. Work through Steps A–E in orde
 - Read manifests and lockfiles (`package.json`, `pyproject.toml`, `requirements.txt`, `go.mod`, `Cargo.toml`, `Gemfile`, `composer.json`, etc.) and config files. List the **core libraries** with **installed versions**: framework, rendering/UI layer, data/database client, auth, styling, build tooling, test runner.
 - Read the project's scripts (`package.json` scripts, `Makefile`, etc.) to find its real test, lint, and build commands. Use those throughout.
 - Collect the **repo standards**: every file that documents how code should be written (`CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, `CODING_STANDARDS.md`, `docs/adr/`, `GLOSSARY.md`, lint and formatter config). `CONTRIBUTING.md` and `CODING_STANDARDS.md` are always on the list when they exist.
+- Look for **earlier audit reports** or records of their fixes. Re-check each fix as if it were new code: confirm it is present and does what it claims. A fix that fails is a new finding.
 
 ## Step B: Build the Best-Practice Baseline (Context7)
 
@@ -26,14 +27,33 @@ For each core library:
 
 Distil the results into a **Best-Practice Baseline**: concrete, checkable rules, each with library, applicable version, and Context7 source. Drop generic advice.
 
+**Retirement dates:** for everything the project depends on outside its own code (libraries, runtimes, hosted services and their credential types, CI components, build images), check the vendor's docs for announced deprecations or end-of-support. Each one found is a finding that states the date and what stops working.
+
 If Context7 is unavailable or has no entry, fall back to the library's official docs or changelog and mark those rules "(non-Context7 source)".
 
-## Step C: Tests First
+## Step C: Tests and Safeguards
 
 Read tests before implementation; they reveal intended behavior.
 - Which public behaviors in scope have no test? Which edge cases (empty, null, boundary, error paths) are untested?
 - **Mutation check**: for each critical module, invert one condition and run the suite. If it stays green, record a **Required** Correctness finding. Revert the mutation immediately.
 - Run the project's test and build commands and record the actual result.
+
+### Fresh-copy run
+Local runs can pass because of leftover files: generated code, caches, installed tools, environment variables. Copy only the version-controlled files (plus new files that are not ignored) into an empty temporary directory, install dependencies from the lockfile, and run the CI steps in CI's order (without CI, run install, checks, tests, build). A step that fails here and passes locally is a **Required** finding.
+
+### Safeguards
+Safeguards are what catches a mistake before it reaches users. Check each of these:
+- CI that runs on every change;
+- type checking, linting, and formatting;
+- tests, and coverage that counts untested files;
+- commit hooks;
+- dependency update and vulnerability alerts;
+- least-privilege access for CI;
+- protective runtime settings, such as security headers and input limits.
+
+Give each one a verdict: **Working**, **Broken**, **Missing**, or **Not applicable**. Mark each Broken or Missing one **needed now** (it protects code or users that exist today) or **add later** (name the feature that will first need it). Recommend a tool only when something present or already planned will use it.
+
+**Prove it works.** A safeguard that is configured may still protect nothing. For each one you can exercise safely in the temporary copy, break the thing it protects (weaken a protective setting, introduce a type error, add an untested file) and confirm that something fails or reports it. If nothing does, it is **Broken**.
 
 ## Step D: Apply the Six Axes
 
